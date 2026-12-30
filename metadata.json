@@ -1,0 +1,6 @@
+{
+  "name": "Zinq",
+  "description": "Scribble-to-social studio that turns rough sketches, photos, and prompts into platform-tailored Posts, Reels, and Stories with AI captions, optimal timing, one-click multi-platform publishing, and engagement analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

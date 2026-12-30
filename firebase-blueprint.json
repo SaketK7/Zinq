@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Workspace preferences and brand profile for an authenticated Sketchline user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "brandName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "demoSeeded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "brandName", "timezone", "demoSeeded", "createdAt", "updatedAt"]
+    },
+    "SocialAccount": {
+      "title": "SocialAccount",
+      "description": "A connected social media handle configured for publishing and analytics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["instagram", "linkedin", "x", "facebook", "tiktok", "threads", "youtube", "other"],
+          "maxLength": 30
+        },
+        "customPlatformName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "followers": {
+          "type": "number"
+        },
+        "engagementRate": {
+          "type": "number"
+        },
+        "avgReach": {
+          "type": "number"
+        },
+        "peakHours": {
+          "type": "array"
+        },
+        "webhookUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "autoPublishEnabled": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["connected", "paused"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "platform",
+        "customPlatformName",
+        "handle",
+        "displayName",
+        "followers",
+        "engagementRate",
+        "avgReach",
+        "peakHours",
+        "webhookUrl",
+        "autoPublishEnabled",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "A scribble-created social media Post, Reel, or Story tailored for one or more platforms.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "format": {
+          "type": "string",
+          "enum": ["post", "reel", "story"],
+          "maxLength": 20
+        },
+        "tone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "visualSummary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "mediaPreviewUrl": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "platforms": {
+          "type": "array"
+        },
+        "variants": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "scheduled", "published"],
+          "maxLength": 20
+        },
+        "scheduledFor": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "prompt",
+        "format",
+        "tone",
+        "visualSummary",
+        "mediaPreviewUrl",
+        "platforms",
+        "variants",
+        "status",
+        "scheduledFor",
+        "publishedAt",
+        "metrics",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only user workspace profile and brand metadata."
+    },
+    "/socialAccounts/{accountId}": {
+      "schema": {
+        "$ref": "#/entities/SocialAccount"
+      },
+      "description": "Connected social media accounts owned by the authenticated user."
+    },
+    "/posts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/SocialPost"
+      },
+      "description": "Draft, scheduled, and published multi-platform social media content."
+    }
+  }
+}
